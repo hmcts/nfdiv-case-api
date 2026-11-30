@@ -517,12 +517,6 @@ class CaseworkerOfflineDocumentVerifiedTest {
         details.setId(TEST_CASE_ID);
         details.setData(caseData);
 
-        LocalDate issueDate = LocalDate.of(2022, 1, 1);
-        LocalDate holdingPeriodEndDate = LocalDate.of(2022, 1, 10);
-        mockCurrentDate(LocalDate.of(2022, 1, 11));
-
-        when(holdingPeriodService.getDueDateFor(issueDate)).thenReturn(holdingPeriodEndDate);
-
         AboutToStartOrSubmitResponse<CaseData, State> response =
             caseworkerOfflineDocumentVerified.aboutToSubmit(details, details);
 
@@ -1497,12 +1491,6 @@ class CaseworkerOfflineDocumentVerifiedTest {
         caseData.setApplicationType(JOINT_APPLICATION);
         caseData.setApplication(Application.builder().issueDate(LocalDate.of(2022, 1, 1)).build());
         details.setData(caseData);
-
-        LocalDate issueDate = LocalDate.of(2022, 1, 1);
-        LocalDate holdingPeriodEndDate = LocalDate.of(2022, 1, 10);
-        mockCurrentDate(LocalDate.of(2022, 1, 11));
-
-        when(holdingPeriodService.getDueDateFor(issueDate)).thenReturn(holdingPeriodEndDate);
 
         caseworkerOfflineDocumentVerified.aboutToSubmit(details, details);
 
