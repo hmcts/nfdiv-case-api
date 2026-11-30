@@ -42,7 +42,7 @@ public class CaseworkerRegenerateFinalOrder implements CCDConfig<CaseData, State
             .name(REGENERATE_FINAL_ORDER)
             .description(REGENERATE_FINAL_ORDER)
             .aboutToSubmitCallback(this::aboutToSubmit)
-            .showCondition("applicant1CanIntendToSwitchToSoleFo = \"Yes\" OR applicant2CanIntendToSwitchToSoleFo = \"Yes\"")
+            .showCondition("doesApplicant1IntendToSwitchToSole = \"Yes\" OR doesApplicant2IntendToSwitchToSole = \"Yes\"")
             .showEventNotes()
             .grant(CREATE_READ_UPDATE, SUPER_USER)
             .grantHistoryOnly(CASE_WORKER, LEGAL_ADVISOR, SOLICITOR));
@@ -64,7 +64,7 @@ public class CaseworkerRegenerateFinalOrder implements CCDConfig<CaseData, State
             .applicationType(ApplicationType.JOINT_APPLICATION)
             .build();
 
-        if (YesOrNo.YES.equals(existingCaseData.getFinalOrder().getApplicant1CanIntendToSwitchToSoleFo())) {
+        if (YesOrNo.YES.equals(existingCaseData.getFinalOrder().getDoesApplicant1IntendToSwitchToSole())) {
             regeneratedCaseData.setApplicant1(existingCaseData.getApplicant1());
             regeneratedCaseData.setApplicant2(existingCaseData.getApplicant2());
         } else {
