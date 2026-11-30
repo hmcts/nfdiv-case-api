@@ -11,8 +11,10 @@ import uk.gov.hmcts.ccd.sdk.api.CaseDetails;
 import uk.gov.hmcts.ccd.sdk.api.Event;
 import uk.gov.hmcts.ccd.sdk.api.callback.AboutToStartOrSubmitResponse;
 import uk.gov.hmcts.ccd.sdk.type.ListValue;
+import uk.gov.hmcts.ccd.sdk.type.YesOrNo;
 import uk.gov.hmcts.divorce.divorcecase.model.CaseData;
 import uk.gov.hmcts.divorce.divorcecase.model.CaseDocuments;
+import uk.gov.hmcts.divorce.divorcecase.model.FinalOrder;
 import uk.gov.hmcts.divorce.divorcecase.model.State;
 import uk.gov.hmcts.divorce.divorcecase.model.UserRole;
 import uk.gov.hmcts.divorce.document.DocumentGenerator;
@@ -58,7 +60,9 @@ class CaseworkerRegenerateFinalOrderTest {
 
         final CaseData caseData = CaseData.builder().documents(CaseDocuments.builder()
             .documentsGenerated(Lists.newArrayList())
-            .build()).build();
+
+            .build())
+            .finalOrder(FinalOrder.builder().applicant1CanIntendToSwitchToSoleFo(YesOrNo.YES).build()).build();
 
         caseDetails.setId(TEST_CASE_ID);
         caseDetails.setData(caseData);
