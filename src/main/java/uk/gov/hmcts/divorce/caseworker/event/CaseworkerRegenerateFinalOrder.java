@@ -9,6 +9,7 @@ import uk.gov.hmcts.ccd.sdk.api.ConfigBuilder;
 import uk.gov.hmcts.ccd.sdk.api.callback.AboutToStartOrSubmitResponse;
 import uk.gov.hmcts.ccd.sdk.type.YesOrNo;
 import uk.gov.hmcts.divorce.common.ccd.PageBuilder;
+import uk.gov.hmcts.divorce.divorcecase.model.ApplicationType;
 import uk.gov.hmcts.divorce.divorcecase.model.CaseData;
 import uk.gov.hmcts.divorce.divorcecase.model.State;
 import uk.gov.hmcts.divorce.divorcecase.model.UserRole;
@@ -60,6 +61,7 @@ public class CaseworkerRegenerateFinalOrder implements CCDConfig<CaseData, State
             .applicationType(existingCaseData.getApplicationType())
             .divorceOrDissolution(existingCaseData.getDivorceOrDissolution())
             .application(existingCaseData.getApplication())
+            .applicationType(ApplicationType.JOINT_APPLICATION)
             .build();
 
         if (existingCaseData.getFinalOrder().getApplicant1CanIntendToSwitchToSoleFo().equals(YesOrNo.YES))
