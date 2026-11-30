@@ -282,7 +282,8 @@ public class CaseworkerOfflineDocumentVerified implements CCDConfig<CaseData, St
         CaseDocuments.ScannedDocumentSubtypes scannedSubtypeReceived = caseData.getDocuments().getScannedSubtypeReceived();
         caseData.getConditionalOrder().setExpediteCheckRequired(NO);
 
-        if (!caseData.isJudicialSeparationCase() && (CO_D84.equals(caseData.getDocuments().getTypeOfDocumentAttached()) || D84.equals(scannedSubtypeReceived))) {
+        if (!caseData.isJudicialSeparationCase()
+            && (CO_D84.equals(caseData.getDocuments().getTypeOfDocumentAttached()) || D84.equals(scannedSubtypeReceived))) {
             LocalDate holdingPeriodEndDate = holdingPeriodService.getDueDateFor(caseData.getApplication().getIssueDate());
             if (!holdingPeriodEndDate.isBefore(LocalDate.now(clock))) {
                 caseData.getConditionalOrder().setExpediteCheckRequired(YES);
