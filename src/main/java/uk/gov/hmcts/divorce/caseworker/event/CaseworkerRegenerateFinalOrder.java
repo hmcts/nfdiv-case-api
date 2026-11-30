@@ -64,8 +64,7 @@ public class CaseworkerRegenerateFinalOrder implements CCDConfig<CaseData, State
             .applicationType(ApplicationType.JOINT_APPLICATION)
             .build();
 
-        if (YesOrNo.YES.equals(existingCaseData.getFinalOrder().getApplicant1CanIntendToSwitchToSoleFo()))
-        {
+        if (YesOrNo.YES.equals(existingCaseData.getFinalOrder().getApplicant1CanIntendToSwitchToSoleFo())) {
             regeneratedCaseData.setApplicant1(existingCaseData.getApplicant1());
             regeneratedCaseData.setApplicant2(existingCaseData.getApplicant2());
         } else {
