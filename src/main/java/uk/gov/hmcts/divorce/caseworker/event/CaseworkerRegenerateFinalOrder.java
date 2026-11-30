@@ -58,7 +58,6 @@ public class CaseworkerRegenerateFinalOrder implements CCDConfig<CaseData, State
         var regeneratedCaseData = CaseData.builder()
             .conditionalOrder(existingCaseData.getConditionalOrder())
             .finalOrder(existingCaseData.getFinalOrder())
-            .applicationType(existingCaseData.getApplicationType())
             .divorceOrDissolution(existingCaseData.getDivorceOrDissolution())
             .application(existingCaseData.getApplication())
             .applicationType(ApplicationType.JOINT_APPLICATION)
