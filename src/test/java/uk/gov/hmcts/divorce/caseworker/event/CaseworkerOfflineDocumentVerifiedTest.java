@@ -1848,13 +1848,12 @@ class CaseworkerOfflineDocumentVerifiedTest {
 
     @Test
     void shouldNotSetBeingExpeditedToYesWhenJudicialSeparationCase() {
-        CaseDetails<CaseData, State> caseDetails = new CaseDetails<>();
+        final CaseDetails<CaseData, State> caseDetails = new CaseDetails<>();
         CaseData caseData = new CaseData();
         caseData.setSupplementaryCaseType(JUDICIAL_SEPARATION);
         caseData.getDocuments().setTypeOfDocumentAttached(CO_D84);
         LocalDate issueDate = LocalDate.of(2022, 1, 1);
         caseData.getApplication().setIssueDate(issueDate);
-
         caseDetails.setData(caseData);
 
         AboutToStartOrSubmitResponse<CaseData, State> response =
