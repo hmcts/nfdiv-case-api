@@ -1846,6 +1846,23 @@ class CaseworkerOfflineDocumentVerifiedTest {
         assertEquals(YES, response.getData().getConditionalOrder().getExpediteCheckRequired());
     }
 
+    @Test
+    void shouldNotSetBeingExpeditedToYesWhenJudicialSeparationCase() {
+        CaseDetails<CaseData, State> caseDetails = new CaseDetails<>();
+        CaseData caseData = new CaseData();
+        caseData.setSupplementaryCaseType(JUDICIAL_SEPARATION);
+        caseData.getDocuments().setTypeOfDocumentAttached(CO_D84);
+        LocalDate issueDate = LocalDate.of(2022, 1, 1);
+        caseData.getApplication().setIssueDate(issueDate);
+
+        caseDetails.setData(caseData);
+
+        AboutToStartOrSubmitResponse<CaseData, State> response =
+            caseworkerOfflineDocumentVerified.midEvent(caseDetails, caseDetails);
+
+        assertEquals(YesOrNo.NO, response.getData().getConditionalOrder().getExpediteCheckRequired());
+    }
+
 
     private void mockCurrentDate(LocalDate currentDate) {
         Clock fixedClock = Clock.fixed(currentDate.atStartOfDay(ZoneId.systemDefault()).toInstant(), ZoneId.systemDefault());
