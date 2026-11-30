@@ -434,7 +434,7 @@ public class CaseworkerOfflineDocumentVerified implements CCDConfig<CaseData, St
             ? JSAwaitingLA
             : AwaitingLegalAdvisorReferral;
 
-        if (!caseData.isJudicialSeparationCase()) {
+        if (!caseData.isJudicialSeparationCase() && !SWITCH_TO_SOLE.equals(caseData.getConditionalOrder().getD84ApplicationType())) {
             log.info(
                 "CaseworkerOfflineDocumentVerified about to submit callback triggering app1 applied for co notifications: {}",
                 details.getId());

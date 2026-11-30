@@ -741,8 +741,7 @@ class CaseworkerOfflineDocumentVerifiedTest {
         assertThat(response.getData().getDocuments().getScannedSubtypeReceived()).isNotNull();
         assertThat(response.getData().getDocuments().getScannedSubtypeReceived()).isEqualTo(D84);
 
-        verify(notificationDispatcher)
-            .send(app1AppliedForConditionalOrderNotification, caseData, TEST_CASE_ID);
+        verifyNoInteractions(notificationDispatcher);
     }
 
     @Test
