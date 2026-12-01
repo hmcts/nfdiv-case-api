@@ -282,7 +282,8 @@ public class CaseworkerOfflineDocumentVerified implements CCDConfig<CaseData, St
         CaseDocuments.ScannedDocumentSubtypes scannedSubtypeReceived = caseData.getDocuments().getScannedSubtypeReceived();
         caseData.getConditionalOrder().setExpediteCheckRequired(NO);
 
-        if (CO_D84.equals(caseData.getDocuments().getTypeOfDocumentAttached()) || D84.equals(scannedSubtypeReceived)) {
+        if (!caseData.isJudicialSeparationCase()
+            && (CO_D84.equals(caseData.getDocuments().getTypeOfDocumentAttached()) || D84.equals(scannedSubtypeReceived))) {
             LocalDate holdingPeriodEndDate = holdingPeriodService.getDueDateFor(caseData.getApplication().getIssueDate());
             if (!holdingPeriodEndDate.isBefore(LocalDate.now(clock))) {
                 caseData.getConditionalOrder().setExpediteCheckRequired(YES);
@@ -367,7 +368,7 @@ public class CaseworkerOfflineDocumentVerified implements CCDConfig<CaseData, St
             if (respondentRequested) {
                 return FinalOrderValidation.validateCanRespondentApplyFinalOrder(data);
             }
-        } else if (CO_D84.equals(documentType)) {
+        } else if (!data.isJudicialSeparationCase() && CO_D84.equals(documentType)) {
             LocalDate holdingPeriodEndDate = holdingPeriodService.getDueDateFor(data.getApplication().getIssueDate());
             if (!holdingPeriodEndDate.isBefore(LocalDate.now(clock)) && !YES.equals(data.getConditionalOrder().getJudgeGrantedExpedite())) {
                 return Collections.singletonList(CANNOT_PROCESS_D84_ERROR);
