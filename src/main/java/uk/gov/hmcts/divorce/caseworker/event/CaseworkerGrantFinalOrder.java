@@ -118,7 +118,8 @@ public class CaseworkerGrantFinalOrder implements CCDConfig<CaseData, State, Use
                 .build();
         }
 
-        if (LocalDate.now(clock).isBefore(holdingPeriodService.getDueDateFor(caseData.getApplication().getIssueDate()))) {
+        if (!caseData.isJudicialSeparationCase()
+            && LocalDate.now(clock).isBefore(holdingPeriodService.getDueDateFor(caseData.getApplication().getIssueDate()))) {
             return AboutToStartOrSubmitResponse.<CaseData, State>builder()
                 .data(caseData)
                 .errors(Collections.singletonList(ERROR_HOLDING_PERIOD_NOT_ELAPSED))
