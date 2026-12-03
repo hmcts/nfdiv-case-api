@@ -328,10 +328,6 @@ dependencies {
   implementation 'com.fasterxml.jackson.core:jackson-annotations'
   implementation 'com.fasterxml.jackson.module:jackson-module-parameter-names'
   implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
-
-  implementation group: "com.fasterxml.jackson.core", name: "jackson-databind"
-  implementation group: "com.fasterxml.jackson.core", name: "jackson-core"
-  implementation group: "com.fasterxml.jackson.core", name: "jackson-annotations"
   implementation group: 'com.launchdarkly', name: 'launchdarkly-java-server-sdk', version: '7.19.2'
   implementation(group: 'com.github.hmcts', name: 'befta-fw', version: '9.2.8') {
     exclude group: 'org.apache.commons', module: 'commons-compress'
