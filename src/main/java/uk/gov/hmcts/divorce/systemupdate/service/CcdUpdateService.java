@@ -82,7 +82,7 @@ public class CcdUpdateService {
         }
     }
 
-    @Retryable(includes = {CcdManagementException.class})
+    @Retryable(includes = {CcdManagementException.class}, maxRetries = 2)
     public void submitEventWithRetry(final String caseId,
                                      final String eventId,
                                      final CaseTask caseTask,
@@ -128,7 +128,7 @@ public class CcdUpdateService {
         }
     }
 
-    @Retryable(includes = {FeignException.class, RuntimeException.class})
+    @Retryable(includes = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void updateBulkCaseWithRetries(final BulkCaseTask bulkCaseTask,
                                           final String eventId,
                                           final User authorization,
@@ -174,7 +174,7 @@ public class CcdUpdateService {
 
     }
 
-    @Retryable(includes = {FeignException.class, RuntimeException.class})
+    @Retryable(includes = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void updateBulkCaseWithRetries(final String eventId,
                                           final User authorization,
                                           final String serviceAuth,
@@ -218,7 +218,7 @@ public class CcdUpdateService {
         }
     }
 
-    @Retryable(includes = {FeignException.class, RuntimeException.class})
+    @Retryable(includes = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void updateBulkCaseWithRetries(final Function<CaseDetails, CaseDetails> updateDetailsTask,
                                           final String eventId,
                                           final User authorization,

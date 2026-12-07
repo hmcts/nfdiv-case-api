@@ -41,6 +41,7 @@ public final class SendLetterWireMock {
             .withHeader(SERVICE_AUTHORIZATION, new EqualToPattern(TEST_SERVICE_AUTH_TOKEN))
             .willReturn(aResponse()
                 .withStatus(OK.value())
+                .withHeader("Content-Type", "application/json")
                 .withBody(sendLetterResponse)
             ));
     }
@@ -49,6 +50,7 @@ public final class SendLetterWireMock {
         SEND_LETTER_SERVER.stubFor(get("/letters/" + letterId + "?include-additional-info=false&check-duplicate=true")
             .willReturn(aResponse()
                 .withStatus(OK.value())
+                .withHeader("Content-Type", "application/json")
                 .withBody(letterStatus)
             ));
     }

@@ -149,10 +149,10 @@ public class LegalAdvisorMakeDecisionIT {
     @MockitoBean
     private PaymentService paymentService;
 
-    @Mock
+    @MockitoBean
     private ConditionalOrderRefusedForAmendmentContent conditionalOrderRefusedForAmendmentContent;
 
-    @Mock
+    @MockitoBean
     private ConditionalOrderRefusedForClarificationContent conditionalOrderRefusedForClarificationContent;
 
     @BeforeAll
