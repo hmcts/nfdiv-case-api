@@ -74,7 +74,6 @@ public class BulkTriggerServiceIT {
         final uk.gov.hmcts.ccd.sdk.api.CaseDetails<CaseData, State> caseDetails = new uk.gov.hmcts.ccd.sdk.api.CaseDetails<>();
         final CaseData caseData = CaseData.builder().build();
         caseDetails.setData(caseData);
-
         addStartEventMockForCaseIds(startEventResponse, "1", "2", "3", "4", "5");
 
         when(caseDetailsUpdater.updateCaseData(any(CaseTask.class), eq(startEventResponse))).thenReturn(caseDetails);
