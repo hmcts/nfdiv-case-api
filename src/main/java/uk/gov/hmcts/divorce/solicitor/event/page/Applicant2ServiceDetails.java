@@ -91,19 +91,21 @@ public class Applicant2ServiceDetails implements CcdPageConfiguration {
                     "applicant2SolicitorRepresented=\"No\"")
 
                 .label("respondents-service-details-text1",
-                    "It is important that you provide the respondent’s email address, if known, so that the court can serve documents to them digitally. "
-                        + "If an email address is not provided, documents may need to be served by post, which can take longer.",
+                    "It is important that you provide the respondent’s email address, if known, so that the court can serve documents "
+                        + "to them digitally. If an email address is not provided, documents may need to be served by post, "
+                        + "which can take longer.",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .label("respondents-service-details-text2",
-                    "You should also provide the respondent’s postal address. If their current address is not known, you may provide their last known address. "
-                        + "If you are unable to provide a current or last known postal address, you can still submit the divorce application. However, you may need to "
-                        + "make a separate application to the court to ask for permission to proceed with service in a different way. ",
+                    "You should also provide the respondent’s postal address. If their current address is not known, you may provide "
+                        + "their last known address. If you are unable to provide a current or last known postal address, you can still "
+                        + "submit the divorce application. However, you may need to make a separate application to the court to ask for "
+                        + "permission to proceed with service in a different way.",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .label("respondents-service-details-text3",
-                    "If you need to make any separate applications relating to service, these can be submitted after the divorce application has been submitted. "
-                        + "You can do this using the ‘general application’ event.",
+                    "If you need to make any separate applications relating to service, these can be submitted after the divorce "
+                        + "application has been submitted. You can do this using the ‘general application’ event.",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .optional(Applicant::getNonConfidentialEmail,
