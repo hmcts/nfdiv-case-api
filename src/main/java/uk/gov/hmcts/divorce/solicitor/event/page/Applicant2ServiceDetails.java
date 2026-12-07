@@ -103,7 +103,7 @@ public class Applicant2ServiceDetails implements CcdPageConfiguration {
 
                 .label("respondents-service-details-text3",
                     "If you need to make any separate applications relating to service, these can be submitted after the divorce application has been submitted. "
-                        + "You can do this using the ‘general application’ event.", // <-- Waiting for BA / Service to confirm this last line
+                        + "You can do this using the ‘general application’ event.",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .optional(Applicant::getNonConfidentialEmail,
