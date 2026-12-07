@@ -91,18 +91,19 @@ public class Applicant2ServiceDetails implements CcdPageConfiguration {
                     "applicant2SolicitorRepresented=\"No\"")
 
                 .label("respondents-service-details-text1",
-                    "It’s important you provide the respondent’s email address so the court can serve documents to them online. "
-                        + "Otherwise the papers will be served by post, which will take longer",
+                    "It is important that you provide the respondent’s email address, if known, so that the court can serve documents to them digitally. "
+                        + "If an email address is not provided, documents may need to be served by post, which can take longer.",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .label("respondents-service-details-text2",
-                    "You should also provide a postal address so that they can be sent a paper copy of the Notice Of Proceedings. "
-                        + "If you only provide the email address, you will need to apply to serve by email only",
+                    "You should also provide the respondent’s postal address. If their current address is not known, you may provide their last known address. "
+                        + "If you are unable to provide a current or last known postal address, you can still submit the divorce application. However, you may need to "
+                        + "make a separate application to the court to ask for permission to proceed with service in a different way. ",
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .label("respondents-service-details-text3",
-                    "If you need to make any separate applications relating to service then you can do this after you have submitted"
-                        + " this application, using the ‘general application’ event.",
+                    "If you need to make any separate applications relating to service, these can be submitted after the divorce application has been submitted. "
+                        + "You can do this using the ‘general application’ event.", // <-- Waiting for BA / Service to confirm this last line
                     IS_RESPONDENT_NOT_REPRESENTED)
 
                 .optional(Applicant::getNonConfidentialEmail,
@@ -111,14 +112,13 @@ public class Applicant2ServiceDetails implements CcdPageConfiguration {
                         "${labelContentApplicant2UC} email address",
                         "Enter the email address which they actively use for personal emails. "
                             + "You should avoid using their work email address because it may not be private.")
-                .mandatory(Applicant::getNonConfidentialAddress,
+                .optional(Applicant::getNonConfidentialAddress,
                     IS_APPLICANT2_REPRESENTED_OR_NOT_REPRESENTED,
                      null,
                      "${labelContentApplicant2UC} postal address",
                      "This address will be used to notify them about the application")
-                .mandatory(Applicant::getAddressOverseas,
+                .optionalWithoutDefaultValue(Applicant::getAddressOverseas,
                     IS_APPLICANT2_REPRESENTED_OR_NOT_REPRESENTED,
-                    null,
                     "Is ${labelContentApplicant2UC} postal address international?")
             .done();
     }
