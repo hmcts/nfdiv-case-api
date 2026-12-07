@@ -17,6 +17,7 @@ import static com.fasterxml.jackson.core.JsonGenerator.Feature.AUTO_CLOSE_JSON_C
 import static com.fasterxml.jackson.databind.MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS;
 import static com.fasterxml.jackson.databind.MapperFeature.INFER_BUILDER_TYPE_BINDINGS;
 
+
 @Configuration
 public class JacksonConfiguration {
 

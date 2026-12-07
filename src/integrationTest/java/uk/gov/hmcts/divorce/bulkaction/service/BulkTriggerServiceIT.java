@@ -3,8 +3,8 @@ package uk.gov.hmcts.divorce.bulkaction.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -74,7 +74,6 @@ public class BulkTriggerServiceIT {
         final uk.gov.hmcts.ccd.sdk.api.CaseDetails<CaseData, State> caseDetails = new uk.gov.hmcts.ccd.sdk.api.CaseDetails<>();
         final CaseData caseData = CaseData.builder().build();
         caseDetails.setData(caseData);
-
         addStartEventMockForCaseIds(startEventResponse, "1", "2", "3", "4", "5");
 
         when(caseDetailsUpdater.updateCaseData(any(CaseTask.class), eq(startEventResponse))).thenReturn(caseDetails);

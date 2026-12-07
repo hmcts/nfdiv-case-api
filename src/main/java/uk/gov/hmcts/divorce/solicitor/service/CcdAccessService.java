@@ -4,7 +4,7 @@ import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.retry.annotation.Retryable;
+import org.springframework.resilience.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import uk.gov.hmcts.divorce.divorcecase.model.UserRole;
 import uk.gov.hmcts.divorce.idam.IdamService;
@@ -37,7 +37,7 @@ public class CcdAccessService {
 
     private final AuthTokenGenerator authTokenGenerator;
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void addApplicant1SolicitorRole(String solicitorIdamToken, Long caseId, String orgId) {
         User solicitorUser = idamService.retrieveUser(solicitorIdamToken);
         User systemUpdateUser = idamService.retrieveSystemUpdateUserDetails();
@@ -67,7 +67,7 @@ public class CcdAccessService {
         log.info("Successfully added the applicant's solicitor roles to case Id {} ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void addRoleToCase(String userId, Long caseId, String orgId, UserRole role) {
         log.info("Adding roles {} to case Id {} and user Id {}", role, caseId, userId);
 
@@ -84,7 +84,7 @@ public class CcdAccessService {
         log.info("Successfully added the role to case Id {} ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void linkRespondentToApplication(String caseworkerUserToken, Long caseId, String applicant2UserId) {
         User caseworkerUser = idamService.retrieveUser(caseworkerUserToken);
 
@@ -99,7 +99,7 @@ public class CcdAccessService {
         log.info("Successfully linked applicant 2 to case Id {} ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void linkApplicant1(String caseworkerUserToken, Long caseId, String applicant1UserId) {
         User systemUpdateUser = idamService.retrieveUser(caseworkerUserToken);
 
@@ -114,7 +114,7 @@ public class CcdAccessService {
         log.info("Successfully linked applicant 1 to case Id {} ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void unlinkApplicant2FromCase(Long caseId, String userToRemoveId) {
         User caseworkerUser = idamService.retrieveSystemUpdateUserDetails();
 
@@ -127,7 +127,7 @@ public class CcdAccessService {
         log.info("Successfully unlinked applicant from case Id {} ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public void unlinkUserFromCase(Long caseId, String userToRemoveId) {
         User caseworkerUser = idamService.retrieveSystemUpdateUserDetails();
 
@@ -148,17 +148,17 @@ public class CcdAccessService {
         log.info("Successfully unlinked user from case (id: {}) ", caseId);
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public boolean isApplicant1(String userToken, Long caseId) {
         return hasUserRole(userToken, caseId, List.of(CREATOR, APPLICANT_1_SOLICITOR));
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public boolean isApplicant2(String userToken, Long caseId) {
         return hasUserRole(userToken, caseId, List.of(APPLICANT_2, APPLICANT_2_SOLICITOR));
     }
 
-    @Retryable(value = {FeignException.class, RuntimeException.class})
+    @Retryable(value = {FeignException.class, RuntimeException.class}, maxRetries = 2)
     public boolean hasCreatorRole(String userToken, Long caseId) {
         return hasUserRole(userToken, caseId, (List.of(CREATOR)));
     }
