@@ -517,12 +517,6 @@ class CaseworkerOfflineDocumentVerifiedTest {
         details.setId(TEST_CASE_ID);
         details.setData(caseData);
 
-        LocalDate issueDate = LocalDate.of(2022, 1, 1);
-        LocalDate holdingPeriodEndDate = LocalDate.of(2022, 1, 10);
-        mockCurrentDate(LocalDate.of(2022, 1, 11));
-
-        when(holdingPeriodService.getDueDateFor(issueDate)).thenReturn(holdingPeriodEndDate);
-
         AboutToStartOrSubmitResponse<CaseData, State> response =
             caseworkerOfflineDocumentVerified.aboutToSubmit(details, details);
 
@@ -1497,12 +1491,6 @@ class CaseworkerOfflineDocumentVerifiedTest {
         caseData.setApplication(Application.builder().issueDate(LocalDate.of(2022, 1, 1)).build());
         details.setData(caseData);
 
-        LocalDate issueDate = LocalDate.of(2022, 1, 1);
-        LocalDate holdingPeriodEndDate = LocalDate.of(2022, 1, 10);
-        mockCurrentDate(LocalDate.of(2022, 1, 11));
-
-        when(holdingPeriodService.getDueDateFor(issueDate)).thenReturn(holdingPeriodEndDate);
-
         caseworkerOfflineDocumentVerified.aboutToSubmit(details, details);
 
         verifyNoInteractions(notificationDispatcher);
@@ -1843,6 +1831,22 @@ class CaseworkerOfflineDocumentVerifiedTest {
             caseworkerOfflineDocumentVerified.midEvent(caseDetails, caseDetails);
 
         assertEquals(YES, response.getData().getConditionalOrder().getExpediteCheckRequired());
+    }
+
+    @Test
+    void shouldNotSetBeingExpeditedToYesWhenJudicialSeparationCase() {
+        final CaseDetails<CaseData, State> caseDetails = new CaseDetails<>();
+        CaseData caseData = new CaseData();
+        caseData.setSupplementaryCaseType(JUDICIAL_SEPARATION);
+        caseData.getDocuments().setTypeOfDocumentAttached(CO_D84);
+        LocalDate issueDate = LocalDate.of(2022, 1, 1);
+        caseData.getApplication().setIssueDate(issueDate);
+        caseDetails.setData(caseData);
+
+        AboutToStartOrSubmitResponse<CaseData, State> response =
+            caseworkerOfflineDocumentVerified.midEvent(caseDetails, caseDetails);
+
+        assertEquals(YesOrNo.NO, response.getData().getConditionalOrder().getExpediteCheckRequired());
     }
 
 
