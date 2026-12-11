@@ -196,6 +196,7 @@ public final class DocumentConstants {
     public static final String FINAL_ORDER_CAN_APPLY_DOCUMENT_NAME = "finalOrderCanApply";
 
     public static final String FINAL_ORDER_DOCUMENT_NAME = "FinalOrderGranted";
+    public static final String REGENERATED_FINAL_ORDER_DOCUMENT_NAME = "SwitchToSoleRegeneratedFOGranted";
     public static final String FINAL_ORDER_TEMPLATE_ID = "FINAL_ORDER_GRANTED";
 
     public static final String FINAL_ORDER_COVER_LETTER_DOCUMENT_NAME = "FinalOrderGrantedCoverLetter";
